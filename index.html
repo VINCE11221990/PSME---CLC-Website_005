@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSME Central Laguna Chapter (PSME CLC)</title>
+  <style>
+    :root {
+      /* Base Color Variables */
+      --primary-blue: #111E6C;
+      --secondary-blue: #08103D;
+      --steel-cobalt: #005F6B;
+      --accent-gold: #F9A602;
+      --amber-glow: #A55D35;
+      --electric-gold: #FFD700;
+      --charcoal: #333333;
+      --graphite: #708090;
+      --site-bg: #E5E4E2;
+      --white: #FFFFFF;
+      --danger-red: #DC2626;
+      --hero-bg-image: url('https://via.placeholder.com/1200x500?text=PSME+Central+Laguna+Chapter+Background');
+      --hero-bg-opacity: 0.35;
+
+      /* Metrics Tier Colors */
+      --active-card-bg: #08103D;
+      --active-card-border: #F9A602;
+      --tier-light-gold: #F7E7CE;
+      --tier-light-blue: #D9EAF7;
+      --tier-gold-border: #A55D35;
+      --tier-blue-border: #111E6C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--site-bg); color: var(--charcoal); line-height: 1.6; transition: background-color 0.3s ease; }
+
+    /* Header & Navigation Styling */
+    header { background-color: var(--primary-blue); color: var(--white); padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.15); transition: background-color 0.3s ease; }
+    nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+    
+    /* Standalone Logo Styles */
+    .logo-container { display: flex; align-items: center; background: rgba(255, 255, 255, 0.12); padding: 4px; border-radius: 50%; border: 1px solid rgba(249, 166, 2, 0.4); box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    .logo-img { height: 55px; width: 55px; object-fit: contain; border-radius: 50%; background: var(--white); padding: 3px; border: 2px solid var(--accent-gold); filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3)); }
+    
+    .nav-links { list-style: none; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    
+    /* Navigation Tab Highlighting */
+    .nav-links a { 
+      color: var(--white); 
+      text-decoration: none; 
+      font-weight: 600; 
+      cursor: pointer; 
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: all 0.3s ease; 
+    }
+    .nav-links a:hover { color: var(--electric-gold); }
+    .nav-links a.nav-active { 
+      background-color: var(--steel-cobalt);
+      color: var(--electric-gold); 
+      border-bottom: 3px solid var(--accent-gold);
+    }
+    .admin-btn { background: var(--accent-gold); color: var(--primary-blue) !important; font-weight: bold; }
+    .admin-btn.nav-active { background: var(--amber-glow); color: var(--white) !important; border-bottom: none; }
+
+    /* Layout Sections */
+    .section { display: none; max-width: 1200px; margin: 30px auto; padding: 25px; background: var(--white); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .section.active { display: block; }
+    h1, h2, h3 { color: var(--primary-blue); margin-bottom: 15px; }
+
+    /* Hero Section with Gold Title */
+    .hero { 
+      position: relative;
+      background-color: var(--secondary-blue);
+      color: var(--white); 
+      padding: 60px 30px; 
+      border-radius: 8px; 
+      text-align: center; 
+      margin-bottom: 30px; 
+      overflow: hidden;
+      box-shadow: inset 0 0 100px rgba(0,0,0,0.6);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: var(--hero-bg-image);
+      background-size: cover;
+      background-position: center;
+      opacity: var(--hero-bg-opacity);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1#dyn-hero-title { 
+      color: var(--electric-gold) !important; 
+      font-size: 2.4rem; 
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.95), 0 0 15px rgba(249, 166, 2, 0.6);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--white);
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0,0,0,0.8);
+    }
+
+    /* President Profile Styling */
+    .person-card { display: flex; gap: 20px; align-items: center; background: var(--tier-light-blue); padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 5px solid var(--primary-blue); }
+    .person-img { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; border: 3px solid var(--accent-gold); background: #CCC; }
+    .person-info { flex-grow: 1; }
+
+    /* Dashboard Metrics */
+    .metrics-container { margin: 25px 0; }
+    
+    .metric-card-active {
+      background: var(--active-card-bg);
+      border: 3px solid var(--active-card-border);
+      border-radius: 10px;
+      padding: 25px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 16px rgba(8, 16, 61, 0.35);
+    }
+    .metric-card-active .number {
+      font-size: 3.8rem;
+      font-weight: 800;
+      color: var(--electric-gold);
+      line-height: 1;
+    }
+    .metric-card-active .label {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white) !important;
+      margin-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* Smaller Categorized Grid */
+    .metrics-grid-small { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
+      gap: 12px; 
+    }
+    .metric-card-sm {
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .metric-card-sm .number { font-size: 1.5rem; font-weight: 800; }
+    .metric-card-sm .label { font-size: 0.78rem; font-weight: 600; margin-top: 2px; }
+
+    /* Tier Colors */
+    .tier-blue { background: var(--tier-light-blue); border-left: 4px solid var(--tier-blue-border); }
+    .tier-blue .number { color: var(--primary-blue); }
+    .tier-blue .label { color: var(--secondary-blue); }
+
+    .tier-gold { background: var(--tier-light-gold); border-left: 4px solid var(--tier-gold-border); }
+    .tier-gold .number { color: var(--amber-glow); }
+    .tier-gold .label { color: var(--primary-blue); }
+
+    /* Program & Event Cards */
+    .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+    .card { border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; background: var(--white); display: flex; flex-direction: column; }
+    .card-img { width: 100%; height: 220px; object-fit: cover; background: #DDD; }
+    .card-body { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .btn { display: inline-block; background: var(--accent-gold); color: var(--primary-blue); text-align: center; padding: 10px; border-radius: 4px; text-decoration: none; font-weight: bold; margin-top: 10px; border: none; cursor: pointer; }
+    .btn:hover { background: var(--amber-glow); color: var(--white); }
+    .btn-secondary { background: var(--steel-cobalt); color: var(--white); }
+    .btn-secondary:hover { background: var(--primary-blue); }
+    .btn-danger { background: var(--danger-red); color: var(--white); }
+    .btn-danger:hover { background: #B91C1C; }
+
+    /* Search Engine Bar Styling */
+    .section-search-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; background: var(--tier-light-gold); padding: 12px 18px; border-radius: 6px; align-items: center; border: 1px solid var(--accent-gold); }
+    .search-title { font-weight: bold; font-size: 0.9rem; color: var(--primary-blue); margin-right: 10px; }
+    .search-link-btn { text-decoration: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 0.85rem; color: var(--white); background-color: var(--primary-blue); cursor: pointer; border: none; transition: background 0.3s; }
+    .search-link-btn:hover { background-color: var(--steel-cobalt); }
+    .search-link-btn.locked { background-color: var(--graphite); cursor: not-allowed; opacity: 0.7; }
+
+    /* Clickable Box Text Links Styling */
+    .gform-link-container { margin-top: 12px; padding-top: 5px; }
+    .gform-link { 
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 10px 14px;
+      background: var(--tier-light-blue);
+      color: var(--primary-blue);
+      border: 1.5px solid var(--steel-cobalt);
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .gform-link:hover { 
+      background: var(--primary-blue); 
+      color: var(--electric-gold);
+      border-color: var(--primary-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+    }
+
+    /* Past Presidents Grid */
+    .presidents-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+    .president-item { border: 1px solid #E5E7EB; border-radius: 8px; padding: 15px; text-align: center; background: var(--tier-light-gold); }
+    .president-avatar { width: 90px; height: 90px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent-gold); margin-bottom: 10px; background: #DDD; }
+
+    /* Article, Announcement & Resource Styling */
+    .article-post { border-bottom: 1px solid #EEE; padding-bottom: 20px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .article-img { width: 100%; max-height: 380px; object-fit: cover; border-radius: 8px; border: 1px solid #DDD; }
+    .announcement-card { background: var(--tier-light-gold); border-left: 5px solid var(--accent-gold); padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    .ann-item-manage, .art-item-manage, .res-item-manage, .trivia-item-manage { display: flex; justify-content: space-between; align-items: center; background: #FFF; padding: 12px; border-radius: 6px; border: 1px solid #DDD; margin-bottom: 10px; }
+
+    /* Resource Download Items */
+    .resource-card { background: var(--tier-light-blue); border-left: 5px solid var(--primary-blue); padding: 18px; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .resource-card .res-info h4 { color: var(--primary-blue); margin-bottom: 4px; }
+    .resource-card .res-info p { font-size: 0.9rem; color: #555; }
+    
+    /* Featured Trivia Card Layout */
+    .trivia-card { background: var(--white); border: 2px solid var(--accent-gold); border-radius: 8px; padding: 20px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+    .trivia-card h3 { color: var(--primary-blue); margin-bottom: 10px; }
+    .trivia-card p { font-size: 0.95rem; color: #444; margin-bottom: 15px; }
+
+    /* Admin Styles */
+    .admin-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #E5E7EB; padding-bottom: 10px; margin-bottom: 20px; }
+    .admin-form-group { margin-bottom: 15px; }
+    .admin-form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: var(--graphite); }
+    .admin-form-group input, .admin-form-group textarea, .admin-form-group select { width: 100%; padding: 8px; border: 1px solid #CCC; border-radius: 4px; }
+    .error-msg { color: var(--danger-red); font-weight: bold; margin-top: 10px; display: none; }
+    .session-banner { background: var(--tier-light-gold); color: var(--primary-blue); padding: 10px; border-radius: 4px; margin-bottom: 15px; font-weight: 600; text-align: center; border: 1px solid var(--accent-gold); }
+
+    /* Live Cloud Connection Status Indicator */
+    .cloud-status { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; margin-left: 10px; }
+    .cloud-status.connected { background: #D1FAE5; color: #065F46; }
+    .cloud-status.offline { background: #FEE2E2; color: #991B1B; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { flex-direction: column; gap: 10px; }
+      .admin-header { flex-direction: column; gap: 10px; align-items: flex-start; }
+      .person-card { flex-direction: column; text-align: center; }
+      .ann-item-manage, .art-item-manage, .res-item-manage, .trivia-item-manage, .resource-card { flex-direction: column; gap: 10px; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body onclick="resetInactivityTimer()" onkeypress="resetInactivityTimer()" onmousemove="resetInactivityTimer()">
+
+  <!-- Navigation -->
+  <header id="main-header">
+    <nav>
+      <div class="logo-container">
+        <img id="site-logo-img" src="https://via.placeholder.com/55?text=PSME" class="logo-img" alt="PSME CLC Logo">
+      </div>
+      <ul class="nav-links">
+        <li><a id="nav-home" class="nav-active" onclick="showSection('home')">Home</a></li>
+        <li><a id="nav-about" onclick="showSection('about')">About Us</a></li>
+        <li><a id="nav-programs" onclick="showSection('programs')">Programs</a></li>
+        <li><a id="nav-events" onclick="showSection('events')">Events & Gallery</a></li>
+        <li><a id="nav-announcements" onclick="showSection('announcements')">Announcements</a></li>
+        <li><a id="nav-resources" onclick="showSection('resources')">Resources & Downloads</a></li>
+        <li><a id="nav-membership" onclick="showSection('membership')">Membership</a></li>
+        <li><a id="nav-admin" onclick="showSection('admin')" class="admin-btn">Admin Portal</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="section active">
+    <!-- Transparent Background Hero Section -->
+    <div class="hero" id="main-hero">
+      <div class="hero-content">
+        <h1 id="dyn-hero-title">Philippine Society of Mechanical Engineers - Central Laguna Chapter</h1>
+        <p>Advancing Mechanical Engineering. Empowering Engineers. Serving Communities.</p>
+      </div>
+    </div>
+
+    <!-- Quick Search Engine Bar -->
+    <div class="section-search-bar">
+      <span class="search-title">🔍 External Search Portals:</span>
+      <button class="search-link-btn se-btn-google" id="se-btn-txt-google" onclick="openSearchEngine('google')">Google</button>
+      <button class="search-link-btn se-btn-bing" id="se-btn-txt-bing" onclick="openSearchEngine('bing')">Bing</button>
+      <button class="search-link-btn se-btn-yahoo" id="se-btn-txt-yahoo" onclick="openSearchEngine('yahoo')">Yahoo</button>
+      <button class="search-link-btn se-btn-prc" id="se-btn-txt-prc" onclick="openSearchEngine('prc')">PRC Portal</button>
+    </div>
+
+    <h2>Welcome to PSME CLC</h2>
+    <p id="home-welcome-text">We are a professional community of Mechanical Engineers committed to advancing the mechanical engineering profession through excellence, leadership, continuous learning, collaboration, innovation, and service. Since its chartering on July 8, 1995, PSME Central Laguna Chapter has continued to grow from a small group of engineers into a dynamic professional organization serving Mechanical Engineers and communities across Central Laguna.</p>
+
+    <!-- President Profile Person Photo Provision -->
+    <div class="person-card">
+      <img id="president-photo-img" src="https://via.placeholder.com/130?text=President" class="person-img" alt="CLC President">
+      <div class="person-info">
+        <h3 id="president-name-txt">Engr. Arnel S. Recolizado, PME</h3>
+        <p><strong>PSME CLC President (2026)</strong></p>
+        <p>Leading the Central Laguna Chapter towards continuous professional excellence, ethical practice, and dedicated community service across CALABARZON.</p>
+      </div>
+    </div>
+
+    <!-- Chapter Dashboard & Figures -->
+    <h3 style="margin-top: 30px;">Chapter Dashboard & Figures</h3>
+    <div class="metrics-container">
+      <div class="metric-card-active">
+        <div class="number" id="m-active">283</div>
+        <div class="label">Active Members</div>
+      </div>
+
+      <div class="metrics-grid-small">
+        <div class="metric-card-sm tier-blue"><div class="number" id="m-years">31</div><div class="label">Years of Existence</div></div>
+        <div class="metric-card-sm tier-blue"><div class="number" id="m-pme">90</div><div class="label">Professional Mechanical Engineers</div></div>
+        <div class="metric-card-sm tier-blue"><div class="number" id="m-pmeprod">60</div><div class="label">PME Produced</div></div>
+        
+        <div class="metric-card-sm tier-gold"><div class="number" id="m-rme">180</div><div class="label">Registered Mechanical Engineers</div></div>
+        <div class="metric-card-sm tier-gold"><div class="number" id="m-reg">212</div><div class="label">Regular Members</div></div>
+        <div class="metric-card-sm tier-gold"><div class="number" id="m-life">32</div><div class="label">Life Members</div></div>
+
+        <div class="metric-card-sm tier-blue"><div class="number" id="m-cpm">8</div><div class="label">Certified Plant Mechanics</div></div>
+        <div class="metric-card-sm tier-blue"><div class="number" id="m-assoc">8</div><div class="label">Associate Members</div></div>
+        <div class="metric-card-sm tier-gold"><div class="number" id="m-hours">824</div><div class="label">Training Man-Hours</div></div>
+        <div class="metric-card-sm tier-gold"><div class="number" id="m-cpd">350</div><div class="label">CPD Points Provided</div></div>
+
+        <div class="metric-card-sm tier-blue"><div class="number" id="m-jpsme">40</div><div class="label">JPSME Student Members</div></div>
+      </div>
+    </div>
+
+    <!-- Dynamic Articles Feed -->
+    <h3 style="margin-top: 40px;">News & Featured Articles</h3>
+    <div id="articles-feed">
+      <!-- Admin articles render here dynamically -->
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION -->
+  <section id="about" class="section">
+    <h2 id="about-history-title">The Story Behind CLC</h2>
+    <p id="about-history-body">The PSME Central Laguna Chapter (PSME CLC) traces its beginnings to 1993, when it was established as the Canlubang-Calamba-Los Baños (CCLB) Unit under the Quezon-Batangas-Laguna (QBL) Chapter. On January 30, 1995, 42 members submitted their request to the National Board, leading to official chartering on July 8, 1995, with Engr. Edgar Ramilo as Charter President.</p>
+
+    <h3 style="margin-top: 25px;">Vision & Mission</h3>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px;">
+      <div style="flex: 1; background: var(--tier-light-gold); padding: 15px; border-radius: 6px;">
+        <h4 id="vision-title">VISION</h4>
+        <p id="vision-body">To be a dynamic and inclusive professional chapter that empowers mechanical engineers and allied professionals to achieve excellence, foster innovation, and uphold integrity.</p>
+      </div>
+      <div style="flex: 1; background: var(--tier-light-gold); padding: 15px; border-radius: 6px;">
+        <h4 id="mission-title">MISSION</h4>
+        <p id="mission-body">To unite mechanical engineers and allied professionals in CALABARZON by providing opportunities for professional growth, fostering ethical practice, and engaging in community service.</p>
+      </div>
+    </div>
+
+    <h3>Council of Past Presidents</h3>
+    <p>Honoring the dedicated leaders who guided PSME CLC through decades of growth and engineering excellence.</p>
+    
+    <div class="presidents-grid" id="presidents-grid-container">
+      <div class="president-item">
+        <img id="pres-img-velasco" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Darwin Velasco">
+        <h4 id="pres-name-velasco">Engr. Darwin Velasco</h4>
+        <small>2025 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-balbalosa" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Jay Lord Balbalosa">
+        <h4 id="pres-name-balbalosa">Engr. Jay Lord Balbalosa</h4>
+        <small>2024 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-manaig" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Oliver Manaig">
+        <h4 id="pres-name-manaig">Engr. Oliver Manaig</h4>
+        <small>2023 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-decastro" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Joseph M. De Castro">
+        <h4 id="pres-name-decastro">Engr. Joseph M. De Castro</h4>
+        <small>2022 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-ramillano" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Jeresty B. Ramillano">
+        <h4 id="pres-name-ramillano">Engr. Jeresty B. Ramillano</h4>
+        <small>2019 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-losa" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Jose Florencia I. Losa">
+        <h4 id="pres-name-losa">Engr. Jose Florencia I. Losa</h4>
+        <small>2017-2018 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-deguzman" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Arnaldo O. De Guzman">
+        <h4 id="pres-name-deguzman">Engr. Arnaldo O. De Guzman</h4>
+        <small>2016 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-alcos" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Ferdinand M. Alcos">
+        <h4 id="pres-name-alcos">Engr. Ferdinand M. Alcos</h4>
+        <small>2014-2015 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-delavina" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Jaime C. Dela Viña">
+        <h4 id="pres-name-delavina">Engr. Jaime C. Dela Viña</h4>
+        <small>2003 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-magnaye" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Toribio Magnaye">
+        <h4 id="pres-name-magnaye">Engr. Toribio Magnaye</h4>
+        <small>2002 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-mendoza" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Oscar H. Mendoza">
+        <h4 id="pres-name-mendoza">Engr. Oscar H. Mendoza</h4>
+        <small>2001 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-funtila" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Patrick Funtila">
+        <h4 id="pres-name-funtila">Engr. Patrick Funtila</h4>
+        <small>2000 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-eduarte" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Dennis Eduarte">
+        <h4 id="pres-name-eduarte">Engr. Dennis Eduarte</h4>
+        <small>1999 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-maleriado" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Roger S. Maleriado">
+        <h4 id="pres-name-maleriado">Engr. Roger S. Maleriado</h4>
+        <small>1998 Chapter President</small>
+      </div>
+      <div class="president-item">
+        <img id="pres-img-ramilo" src="https://via.placeholder.com/90?text=Engr" class="president-avatar" alt="Engr. Edgar Y. Ramilo">
+        <h4 id="pres-name-ramilo">Engr. Edgar Y. Ramilo</h4>
+        <small>1995-1997 Charter President</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS SECTION -->
+  <section id="programs" class="section">
+    <h2>PSME CLC Programs</h2>
+    <div class="grid-container" id="programs-card-grid">
+      <div class="card" id="program-card-gearshift">
+        <div class="card-body">
+          <h3 id="title-prog-gearshift">The Gear Shift Webinar Series</h3>
+          <p id="desc-prog-gearshift">Free and accessible learning platform for continuous learning in Mechanical Engineering.</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-gearshift" onclick="openGForm('gearshift')">📋 Fill out Registration GForm</a>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="program-card-pmementor">
+        <div class="card-body">
+          <h3 id="title-prog-pmementor">PME Mentoring Program</h3>
+          <p id="desc-prog-pmementor">Structured mentoring and guidance from experienced PMEs from paper preparation to final evaluation.</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-pmementor" onclick="openGForm('pmementor')">📋 Fill out Mentorship GForm</a>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="program-card-menightprog">
+        <div class="card-body">
+          <h3 id="title-prog-menightprog">ME Night</h3>
+          <p id="desc-prog-menightprog">Monthly technical discussions, learning, and fellowship in a relaxed setting.</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-menightprog" onclick="openGForm('menightprog')">📋 Fill out ME Night Form</a>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="program-card-engage">
+        <div class="card-body">
+          <h3 id="title-prog-engage">ENGAGE CLC</h3>
+          <p id="desc-prog-engage">Community service and volunteerism program including tree growing, medical missions, and clean-ups.</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-engage" onclick="openGForm('engage')">📋 Fill out Volunteer GForm</a>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="program-card-clcplay">
+        <div class="card-body">
+          <h3 id="title-prog-clcplay">CLC PLAY</h3>
+          <p id="desc-prog-clcplay">Sports and recreation program promoting sportsmanship, fitness, and camaraderie.</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-clcplay" onclick="openGForm('clcplay')">📋 Fill out Sports Registration</a>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="program-card-jpsme">
+        <div class="card-body">
+          <h3 id="title-prog-jpsme">JPSME Student Unit</h3>
+          <p id="desc-prog-jpsme">Preparing student engineers through mentorship, leadership, and industry exposure.</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-jpsme" onclick="openGForm('jpsme')">📋 Fill out Student Form</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS & GALLERY SECTION -->
+  <section id="events" class="section">
+    <h2>Featured Events & Activities</h2>
+    <div class="grid-container" id="events-card-grid">
+      <div class="card" id="event-card-plumbing">
+        <img id="img-plumbing" src="https://via.placeholder.com/300x200?text=Plumbing+Systems+Design" class="card-img" alt="Plumbing Webinar">
+        <div class="card-body">
+          <h4 id="title-plumbing">Plumbing Systems Design Webinar</h4>
+          <p id="desc-plumbing"><strong>Date:</strong> August 27, 2026 | 6:00 PM<br>Fee: Free (Members) / P100 (Non-Members)</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-event_plumbing" onclick="openGForm('event_plumbing')">📋 Fill out Webinar GForm</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="event-card-menight">
+        <img id="img-menight" src="https://via.placeholder.com/300x200?text=August+ME+Night" class="card-img" alt="ME Night">
+        <div class="card-body">
+          <h4 id="title-menight">August 2026 ME Night</h4>
+          <p id="desc-menight">Topic: Pneumatic Conveying System Design (Engr. Michael Del Mundo)<br>Fee: P300 (Members) / P350 (Non-Members)</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-event_menight" onclick="openGForm('event_menight')">📋 Fill out ME Night GForm</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="event-card-medical">
+        <img id="img-medical" src="https://via.placeholder.com/300x200?text=Medical+Mission" class="card-img" alt="Medical Mission">
+        <div class="card-body">
+          <h4 id="title-medical">Medical Mission 2026</h4>
+          <p id="desc-medical"><strong>Date:</strong> August 15, 2026 | Santa Rosa Parish Church</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-event_medical" onclick="openGForm('event_medical')">📋 Fill out Volunteer GForm</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="event-card-funshoot">
+        <img id="img-funshoot" src="https://via.placeholder.com/300x200?text=Funshoot+2026" class="card-img" alt="Funshoot">
+        <div class="card-body">
+          <h4 id="title-funshoot">PSME CLC Funshoot</h4>
+          <p id="desc-funshoot"><strong>Date:</strong> August 22, 2026 | Fee: ₱2,000</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-event_funshoot" onclick="openGForm('event_funshoot')">📋 Fill out Funshoot GForm</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="event-card-golf">
+        <img id="img-golf" src="https://via.placeholder.com/300x200?text=Golf+Tournament" class="card-img" alt="Golf Tournament">
+        <div class="card-body">
+          <h4 id="title-golf">Golf Tournament for a Cause</h4>
+          <p id="desc-golf"><strong>Date:</strong> Sept 17, 2026 | South Forbes Golf Club | Fee: ₱5,000</p>
+          <div class="gform-link-container">
+            <a class="gform-link" id="gform-link-event_golf" onclick="openGForm('event_golf')">📋 Fill out Golf Tournament GForm</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 40px;">Events Photo Gallery</h3>
+    <div class="grid-container" id="photo-gallery-grid">
+      <div class="card"><img src="https://via.placeholder.com/300x200?text=4th+PSME+NCR+Assembly" class="card-img"><div class="card-body"><strong>4th PSME NCR Assembly</strong><br><small>Aug 7-8, 2026 @ Polaris Corporate Center</small></div></div>
+      <div class="card"><img src="https://via.placeholder.com/300x200?text=July+2026+ME+Night" class="card-img"><div class="card-body"><strong>July 2026 ME Night</strong><br><small>July 25, 2026 @ Jollibee Nuvali</small></div></div>
+      <div class="card"><img src="https://via.placeholder.com/300x200?text=PME+Mentoring+Session" class="card-img"><div class="card-body"><strong>Batch 10 PME Mentoring</strong><br><small>July 11, 2026 @ But First Coffee Calamba</small></div></div>
+      <div class="card"><img src="https://via.placeholder.com/300x200?text=31st+Anniversary" class="card-img"><div class="card-body"><strong>31st Anniversary Dinner</strong><br><small>July 8, 2026 @ King Bee Santa Rosa</small></div></div>
+    </div>
+  </section>
+
+  <!-- ANNOUNCEMENTS SECTION -->
+  <section id="announcements" class="section">
+    <h2>Official Chapter Announcements</h2>
+    <p style="margin-bottom: 25px;">Stay up-to-date with official PSME CLC notices, board decisions, schedules, and membership circulars.</p>
+    
+    <div id="announcements-feed">
+      <div class="announcement-card" id="ann-1">
+        <h4 class="ann-title-txt">📢 2026 Chapter General Membership Meeting Notice</h4>
+        <p><em>Posted by <span class="ann-source-txt">Chapter Secretariat</span></em></p>
+        <p class="ann-body-txt">All active and general members are invited to attend the upcoming Quarter 3 Chapter Meeting on August 29, 2026. Important matters regarding CPD points and technical seminars will be discussed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES & DOWNLOADS SECTION -->
+  <section id="resources" class="section">
+    <h2>Resources, References & Material Downloads</h2>
+    <p style="margin-bottom: 25px;">Access technical presentation decks, mechanical engineering codes, reference guidelines, and featured chapter materials.</p>
+
+    <h3>Featured Mechanical Engineering Trivia</h3>
+    <div class="grid-container" id="trivia-grid-container" style="margin-bottom: 40px;">
+      <div class="trivia-card" id="trivia-default-1">
+        <h3 class="trivia-title-txt">💡 Father of Thermodynamics</h3>
+        <p class="trivia-desc-txt">Sadi Carnot is recognized as the "Father of Thermodynamics" after publishing his work on the maximum efficiency of heat engines in 1824.</p>
+      </div>
+      <div class="trivia-card" id="trivia-default-2">
+        <h3 class="trivia-title-txt">⚙️ First Industrial Steam Engine</h3>
+        <p class="trivia-desc-txt">Thomas Newcomen built the first practical atmospheric steam engine in 1712, primarily used to pump water out of flooded coal mines.</p>
+      </div>
+      <div class="trivia-card" id="trivia-default-3">
+        <h3 class="trivia-title-txt">📐 Origin of Reynolds Number</h3>
+        <p class="trivia-desc-txt">Osborne Reynolds popularized the Reynolds Number in 1883 to predict whether fluid flow will be laminar or turbulent.</p>
+      </div>
+    </div>
+
+    <h3>Downloadable Materials & Files</h3>
+    <div id="resources-files-feed">
+      <div class="resource-card" id="res-file-1">
+        <div class="res-info">
+          <h4 class="res-title-txt">📄 PSME CLC Technical Presentation - Plumbing Design Guide.pdf</h4>
+          <p class="res-desc-txt">Presentation deck from August 2026 webinar on industrial plumbing codes and design calculations.</p>
+        </div>
+        <a class="btn res-dl-btn" href="javascript:alert('Sample file download triggered.')" download="Plumbing_Design_Guide.pdf">💾 Download File</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP SECTION -->
+  <section id="membership" class="section">
+    <h2>Why Become a PSME Member?</h2>
+    <p>Mandated by RA8495 as the Accredited Integrated Professional Organization (AIPO) for Mechanical Engineering professionals in the Philippines.</p>
+    
+    <h3 style="margin-top: 20px;">Key Benefits</h3>
+    <ul style="margin-left: 20px; line-height: 2;">
+      <li>CPD-Accredited Seminars & Training</li>
+      <li>Awards and Professional Recognition</li>
+      <li>Discounts on Technical Events</li>
+      <li>Expansive Professional Networking Opportunities</li>
+      <li>Career Advancement & Leadership Growth</li>
+    </ul>
+
+    <div style="margin-top: 30px; background: var(--tier-light-gold); padding: 20px; border-radius: 6px;">
+      <h3>Membership Application Sheet</h3>
+      <p style="margin-bottom: 15px; font-weight: 500;">Complete our official digital Membership Information Sheet using the link below:</p>
+      <div class="gform-link-container">
+        <a class="gform-link" id="gform-link-membership_sheet" onclick="openGForm('membership_sheet')">📋 Open Online Membership Information Sheet (Google Form)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURED ADMIN BACKEND SECTION -->
+  <section id="admin" class="section">
+    <div id="admin-login-box">
+      <h2>Admin Dashboard (Secured Access)</h2>
+      <p>Please enter your administrator credentials to edit frontend content and figures.</p>
+      
+      <form onsubmit="event.preventDefault(); authenticateAdmin();" style="margin-top: 15px;">
+        <div class="admin-form-group">
+          <label>Username / Email</label>
+          <input type="text" id="admin-email" placeholder="psmeclc1995@gmail.com" required>
+        </div>
+        
+        <div class="admin-form-group">
+          <label>Password</label>
+          <input type="password" id="admin-pass" placeholder="Enter Password" required>
+        </div>
+        
+        <div id="login-error" class="error-msg">Access Denied: Invalid Username/Email or Password!</div>
+
+        <button class="btn" type="submit">Login to Admin Panel</button>
+      </form>
+    </div>
+
+    <!-- Protected Admin Panel -->
+    <div id="admin-panel" style="display: none;">
+      <div class="admin-header">
+        <div>
+          <h2>PSME CLC Admin Management Portal <span id="cloud-indicator" class="cloud-status offline">Local Mode</span></h2>
+          <span style="color: green; font-weight: bold;">✓ Authenticated: psmeclc1995@gmail.com</span>
+        </div>
+        <button class="btn btn-danger" onclick="logoutAdmin()">🔒 Log Out</button>
+      </div>
+
+      <div class="session-banner">
+        ⏱️ Security Auto-Logout: Active session will automatically expire in 5 minutes of inactivity.
+      </div>
+
+      <!-- Cloud Synchronization Credentials Setup Box -->
+      <div class="card" style="padding: 15px; margin-bottom: 25px; border-left: 5px solid var(--primary-blue);">
+        <h4>⚡ Firebase Cloud Live Database Configuration</h4>
+        <p style="font-size: 0.85rem; color: #555; margin-bottom: 10px;">Paste your free Firebase Realtime Database URL below to make updates automatically live for all visitors worldwide on all devices.</p>
+        <div class="admin-form-group">
+          <label>Firebase Realtime Database URL</label>
+          <input type="url" id="fb-db-url" placeholder="https://your-psme-db-default-rtdb.firebaseio.com/">
+        </div>
+        <button class="btn" onclick="saveFirebaseConfig()">Connect & Sync Cloud Database</button>
+      </div>
+
+      <!-- Section 1: Extract Data & Restore JSON Provision -->
+      <h3>1. Extract Data & Homepage Content Backup Manager</h3>
+      <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">Export all dashboard figures, text settings, articles, and custom links into a JSON data file, or upload a previously saved file to restore homepage content.</p>
+      <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 25px;">
+        <button class="btn" onclick="exportHomepageData()">📥 Export Homepage Data (JSON)</button>
+        <label class="btn btn-secondary" style="margin-top:0; cursor:pointer;">
+          📤 Import & Restore Homepage Data
+          <input type="file" id="import-json-file" accept=".json" style="display:none;" onchange="importHomepageData(event)">
+        </label>
+      </div>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 2: Program Content Manager -->
+      <h3>2. Program Content & Visibility Manager</h3>
+      <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">Edit program titles and descriptions, or hide/remove past programs so they do not show on the frontend.</p>
+      <div class="admin-form-group">
+        <label>Select Program to Edit</label>
+        <select id="admin-program-select" onchange="loadProgramDetailsForEdit()">
+          <option value="gearshift">The Gear Shift Webinar Series</option>
+          <option value="pmementor">PME Mentoring Program</option>
+          <option value="menightprog">ME Night Gathering</option>
+          <option value="engage">ENGAGE CLC Volunteerism</option>
+          <option value="clcplay">CLC PLAY Sports & Recreation</option>
+          <option value="jpsme">JPSME Student Unit</option>
+        </select>
+      </div>
+      <div class="admin-form-group">
+        <label>Program Display Title</label>
+        <input type="text" id="edit-program-title">
+      </div>
+      <div class="admin-form-group">
+        <label>Program Description</label>
+        <textarea id="edit-program-desc" rows="3"></textarea>
+      </div>
+      <div class="admin-form-group">
+        <label>Frontend Visibility Control</label>
+        <select id="edit-program-visibility">
+          <option value="flex">Show on Frontend (Visible)</option>
+          <option value="none">Hide/Remove from Frontend (Hidden)</option>
+        </select>
+      </div>
+      <button class="btn" onclick="saveProgramChanges()" style="margin-bottom: 25px;">Save Program Changes</button>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 3: Event Content & Photo Manager -->
+      <h3>3. Event Content, Photo & Visibility Manager</h3>
+      <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">Select an event from the dropdown list to edit its details, update its photo, or hide/remove past events from the frontend.</p>
+      <div class="admin-form-group">
+        <label>Select Event to Edit</label>
+        <select id="admin-event-select" onchange="loadEventDetailsForEdit()">
+          <option value="plumbing">Building & Industrial Plumbing Systems Design Webinar</option>
+          <option value="menight">August 2026 ME Night (Pneumatic Conveying System)</option>
+          <option value="medical">Medical Mission 2026 (Santa Rosa)</option>
+          <option value="funshoot">PSME CLC Funshoot 2026</option>
+          <option value="golf">Golf Tournament for a Cause</option>
+        </select>
+      </div>
+
+      <div class="admin-form-group">
+        <label>Event Display Title</label>
+        <input type="text" id="edit-event-title">
+      </div>
+
+      <div class="admin-form-group">
+        <label>Event Description / Schedule</label>
+        <textarea id="edit-event-desc" rows="3"></textarea>
+      </div>
+
+      <div class="admin-form-group">
+        <label>Update / Change Event Photo</label>
+        <input type="file" id="edit-event-photo" accept="image/*">
+      </div>
+
+      <div class="admin-form-group">
+        <label>Frontend Visibility Control</label>
+        <select id="edit-event-visibility">
+          <option value="flex">Show on Frontend (Visible)</option>
+          <option value="none">Hide/Remove from Frontend (Hidden)</option>
+        </select>
+      </div>
+
+      <button class="btn" onclick="saveEventChanges()" style="margin-bottom: 25px;">Save & Apply Event Changes</button>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 4: Google Form Links Manager -->
+      <h3>4. Google Forms (GForms) Links & Customizable Box Text Manager</h3>
+      <div class="admin-form-group">
+        <label>Select Feature / Program / Event Link</label>
+        <select id="admin-gform-select" onchange="loadGFormDetails()">
+          <option value="gearshift">Program: Gear Shift Webinar Series</option>
+          <option value="pmementor">Program: PME Mentoring</option>
+          <option value="menightprog">Program: ME Night Gathering</option>
+          <option value="engage">Program: ENGAGE CLC Volunteerism</option>
+          <option value="clcplay">Program: CLC PLAY Sports</option>
+          <option value="jpsme">Program: JPSME Student Unit</option>
+          <option value="event_plumbing">Event: Plumbing Systems Design</option>
+          <option value="event_menight">Event: August ME Night</option>
+          <option value="event_medical">Event: Medical Mission</option>
+          <option value="event_funshoot">Event: Funshoot 2026</option>
+          <option value="event_golf">Event: Golf Tournament</option>
+          <option value="membership_sheet">Membership Application Form</option>
+        </select>
+      </div>
+      <div class="admin-form-group">
+        <label>Customizable Box Text (Appears on Frontend)</label>
+        <input type="text" id="gform-text-input">
+      </div>
+      <div class="admin-form-group">
+        <label>Hidden Destination URL (Editable Only in Admin)</label>
+        <input type="url" id="gform-url-input" placeholder="https://forms.google.com/your-hidden-form-link">
+      </div>
+      <button class="btn" onclick="saveGFormLink()" style="margin-bottom: 25px;">Save Link Settings</button>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 5: Search Engine Manager -->
+      <h3>5. Homepage Search Engine Manager</h3>
+      <div class="admin-form-group">
+        <label>Select Search Engine to Configure</label>
+        <select id="admin-se-select" onchange="loadSearchEngineDetails()">
+          <option value="google">Google Search Engine</option>
+          <option value="bing">Bing Search Engine</option>
+          <option value="yahoo">Yahoo Search Engine</option>
+          <option value="prc">PRC Official Portal</option>
+        </select>
+      </div>
+      <div class="admin-form-group">
+        <label>Customizable Button Text</label>
+        <input type="text" id="se-text-input">
+      </div>
+      <div class="admin-form-group">
+        <label>Hidden Destination URL</label>
+        <input type="url" id="se-url-input">
+      </div>
+      <div class="admin-form-group">
+        <label>Link Access Status</label>
+        <select id="se-lock-status">
+          <option value="unlocked">Unlocked (Active Redirect)</option>
+          <option value="locked">Locked (Disable Link Access)</option>
+        </select>
+      </div>
+      <button class="btn" onclick="saveSearchEngineLink()" style="margin-bottom: 25px;">Save Search Engine Settings</button>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 6: Homepage Background Manager -->
+      <h3>6. Homepage Transparent Background Photo Manager</h3>
+      <div class="card" style="padding: 15px; margin-bottom: 25px;">
+        <div class="admin-form-group">
+          <label>Select Background Photo File</label>
+          <input type="file" id="upload-hero-bg" accept="image/*">
+        </div>
+        <div class="admin-form-group">
+          <label>Photo Opacity Control (<span id="opacity-val-txt">35%</span>)</label>
+          <input type="range" id="hero-opacity-range" min="0.05" max="0.9" step="0.05" value="0.35" oninput="updateHeroOpacityLabel(this.value)">
+        </div>
+        <button class="btn" onclick="uploadHeroBgImage()">Apply Homepage Background</button>
+      </div>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 7: Publisher, Article & Obsolete Article Manager -->
+      <h3>7. Article Publisher, Narrative & Deletion Manager</h3>
+      <div class="card" style="padding: 15px; margin-bottom: 25px;">
+        <h4 id="pub-form-title">Publish News Article</h4>
+        <form onsubmit="event.preventDefault(); saveArticle();" style="margin-top: 10px;">
+          <input type="hidden" id="edit-article-id" value="">
+          <div class="admin-form-group">
+            <label>Article Title</label>
+            <input type="text" id="article-title" placeholder="e.g., PSME CLC Holds Successful Medical Mission" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Author / Writer Name</label>
+            <input type="text" id="article-author" placeholder="e.g., Engr. Arnel S. Recolizado, PME" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Article Featured Photo (Optional)</label>
+            <input type="file" id="article-photo" accept="image/*">
+          </div>
+          <div class="admin-form-group">
+            <label>Narrative Content</label>
+            <textarea id="article-body" rows="4" placeholder="Write narrative or event summary here..." required></textarea>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn" type="submit" id="btn-save-article">Publish Article to Homepage</button>
+            <button class="btn btn-secondary" type="button" id="btn-cancel-edit" onclick="resetArticleForm()" style="display: none;">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="padding: 15px; margin-bottom: 25px;">
+        <h4>Manage / Delete News Articles</h4>
+        <div id="admin-articles-list" style="margin-top: 15px;">
+          <!-- Published articles listed here -->
+        </div>
+      </div>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 8: Leadership, Logo & Past Presidents Photo Manager -->
+      <h3>8. Leadership, Logo & Past Presidents Photo Manager</h3>
+      <div class="grid-container" style="margin-bottom: 25px;">
+        <div class="card" style="padding: 15px;">
+          <h4>Upload Header Logo</h4>
+          <div class="admin-form-group" style="margin-top: 10px;">
+            <label>Select Logo File</label>
+            <input type="file" id="upload-logo-file" accept="image/*">
+          </div>
+          <button class="btn" onclick="uploadLogoImage()">Update Header Logo</button>
+        </div>
+
+        <div class="card" style="padding: 15px;">
+          <h4>Upload President Profile Photo</h4>
+          <div class="admin-form-group" style="margin-top: 10px;">
+            <label>President Name</label>
+            <input type="text" id="edit-president-name" value="Engr. Arnel S. Recolizado, PME">
+          </div>
+          <div class="admin-form-group">
+            <label>Select Profile Photo</label>
+            <input type="file" id="upload-president-photo" accept="image/*">
+          </div>
+          <button class="btn" onclick="uploadPresidentProfile()">Update President Profile</button>
+        </div>
+
+        <div class="card" style="padding: 15px;">
+          <h4>Upload Past President Photo</h4>
+          <div class="admin-form-group" style="margin-top: 10px;">
+            <label>Select Past President</label>
+            <select id="admin-pres-select">
+              <option value="velasco">Engr. Darwin Velasco (2025)</option>
+              <option value="balbalosa">Engr. Jay Lord Balbalosa (2024)</option>
+              <option value="manaig">Engr. Oliver Manaig (2023)</option>
+              <option value="decastro">Engr. Joseph M. De Castro (2022)</option>
+              <option value="ramillano">Engr. Jeresty B. Ramillano (2019)</option>
+              <option value="losa">Engr. Jose Florencia I. Losa (2017-2018)</option>
+              <option value="deguzman">Engr. Arnaldo O. De Guzman (2016)</option>
+              <option value="alcos">Engr. Ferdinand M. Alcos (2014-2015)</option>
+              <option value="delavina">Engr. Jaime C. Dela Viña (2003)</option>
+              <option value="magnaye">Engr. Toribio Magnaye (2002)</option>
+              <option value="mendoza">Engr. Oscar H. Mendoza (2001)</option>
+              <option value="funtila">Engr. Patrick Funtila (2000)</option>
+              <option value="eduarte">Engr. Dennis Eduarte (1999)</option>
+              <option value="maleriado">Engr. Roger S. Maleriado (1998)</option>
+              <option value="ramilo">Engr. Edgar Y. Ramilo (1995-1997)</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label>Upload Photo</label>
+            <input type="file" id="upload-pres-file" accept="image/*">
+          </div>
+          <button class="btn" onclick="uploadPresidentPhoto()">Update Past President Photo</button>
+        </div>
+
+        <!-- Add New Past President Form -->
+        <div class="card" style="padding: 15px;">
+          <h4>Add New Past President</h4>
+          <div class="admin-form-group" style="margin-top: 10px;">
+            <label>Full Name</label>
+            <input type="text" id="new-pres-name" placeholder="e.g. Engr. Juan Dela Cruz" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Term / Year Served</label>
+            <input type="text" id="new-pres-term" placeholder="e.g. 2026 Chapter President" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Photo (Optional)</label>
+            <input type="file" id="new-pres-photo" accept="image/*">
+          </div>
+          <button class="btn" onclick="addNewPastPresident()">Add Past President to Roster</button>
+        </div>
+      </div>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 9: Dashboard Figures -->
+      <h3>9. Edit Frontend Statistics / Figures</h3>
+      <div class="grid-container">
+        <div class="admin-form-group"><label>Years of Existence</label><input type="number" id="inp-years" value="31"></div>
+        <div class="admin-form-group"><label>Active Members</label><input type="number" id="inp-active" value="283"></div>
+        <div class="admin-form-group"><label>Training Hours</label><input type="number" id="inp-hours" value="824"></div>
+        <div class="admin-form-group"><label>CPD Points</label><input type="number" id="inp-cpd" value="350"></div>
+        <div class="admin-form-group"><label>PME Count</label><input type="number" id="inp-pme" value="90"></div>
+        <div class="admin-form-group"><label>Life Members</label><input type="number" id="inp-life" value="32"></div>
+        <div class="admin-form-group"><label>RME Count</label><input type="number" id="inp-rme" value="180"></div>
+        <div class="admin-form-group"><label>Regular Members</label><input type="number" id="inp-reg" value="212"></div>
+        <div class="admin-form-group"><label>CPM Count</label><input type="number" id="inp-cpm" value="8"></div>
+        <div class="admin-form-group"><label>Associate Members</label><input type="number" id="inp-assoc" value="8"></div>
+        <div class="admin-form-group"><label>PME Produced</label><input type="number" id="inp-pmeprod" value="60"></div>
+        <div class="admin-form-group"><label>JPSME Members</label><input type="number" id="inp-jpsme" value="40"></div>
+      </div>
+      <button class="btn" onclick="saveAdminChanges()" style="margin-bottom: 25px;">Update Dashboard Figures</button>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 10: About Us & Homepage Welcome Narratives Manager -->
+      <h3>10. About Us, Vision, Mission & Homepage Narrative Manager</h3>
+      <div class="card" style="padding: 15px; margin-bottom: 25px;">
+        <h4>Homepage Welcome Narrative</h4>
+        <div class="admin-form-group" style="margin-top: 10px;">
+          <label>Welcome Paragraph</label>
+          <textarea id="edit-home-welcome" rows="4"></textarea>
+        </div>
+        <button class="btn" onclick="saveHomeWelcomeNarrative()">Save Homepage Narrative</button>
+      </div>
+
+      <div class="card" style="padding: 15px; margin-bottom: 25px;">
+        <h4>About Us Narrative & History</h4>
+        <div class="admin-form-group" style="margin-top: 10px;">
+          <label>History Section Title</label>
+          <input type="text" id="edit-about-title">
+        </div>
+        <div class="admin-form-group">
+          <label>History Narrative Body</label>
+          <textarea id="edit-about-body" rows="4"></textarea>
+        </div>
+        <button class="btn" onclick="saveAboutHistoryNarrative()">Save History Narrative</button>
+      </div>
+
+      <div class="grid-container" style="margin-bottom: 25px;">
+        <div class="card" style="padding: 15px;">
+          <h4>Vision Statement</h4>
+          <div class="admin-form-group" style="margin-top: 10px;">
+            <label>Vision Title</label>
+            <input type="text" id="edit-vision-title">
+          </div>
+          <div class="admin-form-group">
+            <label>Vision Narrative</label>
+            <textarea id="edit-vision-body" rows="4"></textarea>
+          </div>
+          <button class="btn" onclick="saveVisionStatement()">Save Vision</button>
+        </div>
+
+        <div class="card" style="padding: 15px;">
+          <h4>Mission Statement</h4>
+          <div class="admin-form-group" style="margin-top: 10px;">
+            <label>Mission Title</label>
+            <input type="text" id="edit-mission-title">
+          </div>
+          <div class="admin-form-group">
+            <label>Mission Narrative</label>
+            <textarea id="edit-mission-body" rows="4"></textarea>
+          </div>
+          <button class="btn" onclick="saveMissionStatement()">Save Mission</button>
+        </div>
+      </div>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 11: Announcements Manager -->
+      <h3>11. Announcements Manager (Add & Remove)</h3>
+      <div class="card" style="padding: 15px; margin-bottom: 25px;">
+        <h4>Publish New Announcement</h4>
+        <form onsubmit="event.preventDefault(); publishAnnouncement();" style="margin-top: 10px;">
+          <div class="admin-form-group">
+            <label>Announcement Title / Headline</label>
+            <input type="text" id="ann-title-input" placeholder="e.g. 📢 2026 General Membership Meeting Notice" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Posting Authority / Source</label>
+            <input type="text" id="ann-source-input" placeholder="e.g. Chapter Secretariat" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Announcement Content</label>
+            <textarea id="ann-body-input" rows="4" placeholder="Write announcement details here..." required></textarea>
+          </div>
+          <button class="btn" type="submit">Publish Announcement</button>
+        </form>
+      </div>
+
+      <div class="card" style="padding: 15px; margin-bottom: 25px;">
+        <h4>Manage / Delete Existing Announcements</h4>
+        <div id="admin-announcements-list" style="margin-top: 15px;">
+          <!-- Active announcements listed here -->
+        </div>
+      </div>
+
+      <hr style="margin: 20px 0;">
+
+      <!-- Section 12: Resources, Files & Featured Trivia Manager -->
+      <h3>12. Resources, Downloadable Files & Featured Mechanical Engineering Trivia Manager</h3>
+      <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">Upload reference documents, PDFs, presentation decks, or manage Mechanical Engineering Trivia cards.</p>
+      
+      <!-- Upload File Form -->
+      <div class="card" style="padding: 15px; margin-bottom: 25px;">
+        <h4>Upload New Resource / Reference File</h4>
+        <form onsubmit="event.preventDefault(); uploadResourceFile();" style="margin-top: 10px;">
+          <div class="admin-form-group">
+            <label>Resource Title / File Display Name</label>
+            <input type="text" id="res-file-title" placeholder="e.g. 📄 HVAC Design Calculation Standard.pdf" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Resource Description</label>
+            <input type="text" id="res-file-desc" placeholder="e.g. Official chapter guidance deck for HVAC load calculations." required>
+          </div>
+          <div class="admin-form-group">
+            <label>Select File (All File Types Accepted)</label>
+            <input type="file" id="res-file-input" required>
+          </div>
+          <button class="btn" type="submit">Upload Resource File</button>
+        </form>
+      </div>
+
+      <!-- Manage Downloadable Files -->
+      <div class="card" style="padding: 15px; margin-bottom: 25px;">
+        <h4>Manage / Delete Downloadable Files</h4>
+        <div id="admin-resources-list" style="margin-top: 15px;">
+          <!-- Uploaded resource files listed here -->
+        </div>
+      </div>
+
+      <!-- Add & Manage Featured Trivia -->
+      <div class="card" style="padding: 15px; margin-bottom: 25px;">
+        <h4>Add Mechanical Engineering Trivia Card</h4>
+        <form onsubmit="event.preventDefault(); addNewTriviaCard();" style="margin-top: 10px;">
+          <div class="admin-form-group">
+            <label>Trivia Headline / Topic</label>
+            <input type="text" id="trivia-title-input" placeholder="e.g. ⚙️ Origin of Steam Power" required>
+          </div>
+          <div class="admin-form-group">
+            <label>Trivia Explanation / Details</label>
+            <textarea id="trivia-desc-input" rows="3" placeholder="Write trivia details here..." required></textarea>
+          </div>
+          <button class="btn" type="submit">Add Trivia Card</button>
+        </form>
+
+        <h4 style="margin-top: 20px;">Manage / Delete Mechanical Engineering Trivia</h4>
+        <div id="admin-trivia-list" style="margin-top: 15px;">
+          <!-- Trivia cards listed here -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Firebase JavaScript SDK Modules for Live Synchronization -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    window.db = null;
+    window.dbRef = null;
+
+    window.saveFirebaseConfig = function() {
+      const url = document.getElementById('fb-db-url').value.trim();
+      if (!url) {
+        alert('Please enter a valid Firebase Realtime Database URL.');
+        return;
+      }
+
+      try {
+        const app = initializeApp({ databaseURL: url }, 'liveApp');
+        window.db = getDatabase(app);
+        window.dbRef = ref;
+        
+        localStorage.setItem('psme_fb_url', url);
+        updateCloudStatus(true);
+        initRealtimeSync();
+        alert('Connected to Firebase Realtime Database! Live multi-user synchronization active.');
+      } catch (err) {
+        alert('Firebase Connection Error: ' + err.message);
+      }
+    };
+
+    function updateCloudStatus(isConnected) {
+      const ind = document.getElementById('cloud-indicator');
+      if (ind) {
+        if (isConnected) {
+          ind.className = 'cloud-status connected';
+          ind.innerText = '⚡ Cloud Live Sync Active';
+        } else {
+          ind.className = 'cloud-status offline';
+          ind.innerText = 'Local Mode';
+        }
+      }
+    }
+
+    function initRealtimeSync() {
+      if (!window.db) return;
+      const dataRef = window.dbRef(window.db, 'psme_clc_site_data');
+      
+      onValue(dataRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          applySiteDataToFrontend(data);
+        }
+      });
+    }
+
+    window.pushToCloudDatabase = function() {
+      if (!window.db) return;
+      const payload = exportHomepageDataObject();
+      set(window.dbRef(window.db, 'psme_clc_site_data'), payload)
+        .then(() => {
+          console.log('Live updates pushed to global cloud database.');
+        })
+        .catch(err => {
+          console.error('Cloud Sync Error:', err);
+        });
+    };
+
+    // Auto-restore saved Firebase connection on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUrl = localStorage.getItem('psme_fb_url');
+      if (savedUrl) {
+        document.getElementById('fb-db-url').value = savedUrl;
+        try {
+          const app = initializeApp({ databaseURL: savedUrl });
+          window.db = getDatabase(app);
+          window.dbRef = ref;
+          updateCloudStatus(true);
+          initRealtimeSync();
+        } catch (e) {
+          updateCloudStatus(false);
+        }
+      }
+    });
+  </script>
+
+  <!-- Legacy Application Logic -->
+  <script>
+    let inactivityTimer;
+    let isLoggedIn = false;
+
+    // Search Engine Configuration State
+    const searchEngines = {
+      google: { label: 'Google', url: 'https://www.google.com', locked: false },
+      bing: { label: 'Bing', url: 'https://www.bing.com', locked: false },
+      yahoo: { label: 'Yahoo', url: 'https://www.yahoo.com', locked: false },
+      prc: { label: 'PRC Portal', url: 'https://www.prc.gov.ph', locked: false }
+    };
+
+    // Google Form Hyperlinks State
+    const gformLinks = {
+      gearshift: { text: '📋 Fill out Registration GForm', url: 'https://forms.google.com' },
+      pmementor: { text: '📋 Fill out Mentorship GForm', url: 'https://forms.google.com' },
+      menightprog: { text: '📋 Fill out ME Night Form', url: 'https://forms.google.com' },
+      engage: { text: '📋 Fill out Volunteer GForm', url: 'https://forms.google.com' },
+      clcplay: { text: '📋 Fill out Sports Registration', url: 'https://forms.google.com' },
+      jpsme: { text: '📋 Fill out Student Form', url: 'https://forms.google.com' },
+      event_plumbing: { text: '📋 Fill out Webinar GForm', url: 'https://forms.google.com' },
+      event_menight: { text: '📋 Fill out ME Night GForm', url: 'https://forms.google.com' },
+      event_medical: { text: '📋 Fill out Volunteer GForm', url: 'https://forms.google.com' },
+      event_funshoot: { text: '📋 Fill out Funshoot GForm', url: 'https://forms.google.com' },
+      event_golf: { text: '📋 Fill out Golf Tournament GForm', url: 'https://forms.google.com' },
+      membership_sheet: { text: '📋 Open Online Membership Information Sheet (Google Form)', url: 'https://forms.google.com' }
+    };
+
+    // Helper function to sync changes to cloud when available
+    function syncToCloud() {
+      if (window.pushToCloudDatabase) {
+        window.pushToCloudDatabase();
+      }
+    }
+
+    // Apply Cloud Data to All Device Frontends
+    function applySiteDataToFrontend(imported) {
+      if (imported.figures) {
+        document.getElementById('m-years').innerText = document.getElementById('inp-years').value = imported.figures.years || '31';
+        document.getElementById('m-active').innerText = document.getElementById('inp-active').value = imported.figures.active || '283';
+        document.getElementById('m-hours').innerText = document.getElementById('inp-hours').value = imported.figures.hours || '824';
+        document.getElementById('m-cpd').innerText = document.getElementById('inp-cpd').value = imported.figures.cpd || '350';
+        document.getElementById('m-pme').innerText = document.getElementById('inp-pme').value = imported.figures.pme || '90';
+        document.getElementById('m-life').innerText = document.getElementById('inp-life').value = imported.figures.life || '32';
+        document.getElementById('m-rme').innerText = document.getElementById('inp-rme').value = imported.figures.rme || '180';
+        document.getElementById('m-reg').innerText = document.getElementById('inp-reg').value = imported.figures.reg || '212';
+        document.getElementById('m-cpm').innerText = document.getElementById('inp-cpm').value = imported.figures.cpm || '8';
+        document.getElementById('m-assoc').innerText = document.getElementById('inp-assoc').value = imported.figures.assoc || '8';
+        document.getElementById('m-pmeprod').innerText = document.getElementById('inp-pmeprod').value = imported.figures.pmeprod || '60';
+        document.getElementById('m-jpsme').innerText = document.getElementById('inp-jpsme').value = imported.figures.jpsme || '40';
+      }
+
+      if (imported.presidentName) {
+        document.getElementById('president-name-txt').innerText = imported.presidentName;
+        document.getElementById('edit-president-name').value = imported.presidentName;
+      }
+
+      if (imported.homeWelcome) document.getElementById('home-welcome-text').innerText = imported.homeWelcome;
+      if (imported.aboutHistoryTitle) document.getElementById('about-history-title').innerText = imported.aboutHistoryTitle;
+      if (imported.aboutHistoryBody) document.getElementById('about-history-body').innerText = imported.aboutHistoryBody;
+      if (imported.visionTitle) document.getElementById('vision-title').innerText = imported.visionTitle;
+      if (imported.visionBody) document.getElementById('vision-body').innerText = imported.visionBody;
+      if (imported.missionTitle) document.getElementById('mission-title').innerText = imported.missionTitle;
+      if (imported.missionBody) document.getElementById('mission-body').innerText = imported.missionBody;
+
+      if (imported.articles && Array.isArray(imported.articles)) {
+        const feed = document.getElementById('articles-feed');
+        feed.innerHTML = '';
+        imported.articles.forEach(art => {
+          const articleElem = document.createElement('div');
+          articleElem.className = 'article-post';
+          articleElem.id = art.id || ('article-' + Date.now());
+          
+          let imgHtml = art.imgSrc ? `<img src="${art.imgSrc}" class="article-img">` : '';
+
+          articleElem.innerHTML = `
+            ${imgHtml}
+            <h4 class="article-title-text">${art.title}</h4>
+            <p><em>Published by <span class="article-author-text">${art.author}</span></em></p>
+            <p class="article-body-text">${art.body}</p>
+          `;
+          feed.appendChild(articleElem);
+        });
+      }
+
+      if (imported.announcements && Array.isArray(imported.announcements)) {
+        const annFeed = document.getElementById('announcements-feed');
+        annFeed.innerHTML = '';
+        imported.announcements.forEach(ann => {
+          const card = document.createElement('div');
+          card.className = 'announcement-card';
+          card.id = ann.id || ('ann-' + Date.now());
+          card.innerHTML = `
+            <h4 class="ann-title-txt">${ann.title}</h4>
+            <p><em>Posted by <span class="ann-source-txt">${ann.source}</span></em></p>
+            <p class="ann-body-txt">${ann.body}</p>
+          `;
+          annFeed.appendChild(card);
+        });
+      }
+
+      if (imported.resources && Array.isArray(imported.resources)) {
+        const resFeed = document.getElementById('resources-files-feed');
+        resFeed.innerHTML = '';
+        imported.resources.forEach(res => {
+          const card = document.createElement('div');
+          card.className = 'resource-card';
+          card.id = res.id || ('res-' + Date.now());
+          card.innerHTML = `
+            <div class="res-info">
+              <h4 class="res-title-txt">${res.title}</h4>
+              <p class="res-desc-txt">${res.desc}</p>
+            </div>
+            <a class="btn res-dl-btn" href="${res.fileUrl}" download="${res.fileName}">💾 Download File</a>
+          `;
+          resFeed.appendChild(card);
+        });
+      }
+
+      if (imported.trivia && Array.isArray(imported.trivia)) {
+        const triviaContainer = document.getElementById('trivia-grid-container');
+        triviaContainer.innerHTML = '';
+        imported.trivia.forEach(tr => {
+          const card = document.createElement('div');
+          card.className = 'trivia-card';
+          card.id = tr.id || ('trivia-' + Date.now());
+          card.innerHTML = `
+            <h3 class="trivia-title-txt">${tr.title}</h3>
+            <p class="trivia-desc-txt">${tr.desc}</p>
+          `;
+          triviaContainer.appendChild(card);
+        });
+      }
+
+      if (isLoggedIn) {
+        loadNarrativeDetails();
+        renderAdminArticlesList();
+        renderAdminAnnouncementsList();
+        renderAdminResourcesList();
+        renderAdminTriviaList();
+      }
+    }
+
+    function uploadResourceFile() {
+      const title = document.getElementById('res-file-title').value.trim();
+      const desc = document.getElementById('res-file-desc').value.trim();
+      const fileInput = document.getElementById('res-file-input');
+
+      if (!title || !desc || !fileInput.files || !fileInput.files[0]) return;
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        const fileUrl = e.target.result;
+        const newId = 'res-' + Date.now();
+        const feed = document.getElementById('resources-files-feed');
+
+        const card = document.createElement('div');
+        card.className = 'resource-card';
+        card.id = newId;
+        card.innerHTML = `
+          <div class="res-info">
+            <h4 class="res-title-txt">${title}</h4>
+            <p class="res-desc-txt">${desc}</p>
+          </div>
+          <a class="btn res-dl-btn" href="${fileUrl}" download="${file.name}">💾 Download File</a>
+        `;
+
+        feed.prepend(card);
+
+        document.getElementById('res-file-title').value = '';
+        document.getElementById('res-file-desc').value = '';
+        document.getElementById('res-file-input').value = '';
+
+        renderAdminResourcesList();
+        syncToCloud();
+        alert('Resource file uploaded and published to the Resources section!');
+        showSection('resources');
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    function renderAdminResourcesList() {
+      const feed = document.getElementById('resources-files-feed');
+      const adminList = document.getElementById('admin-resources-list');
+      adminList.innerHTML = '';
+
+      const items = feed.querySelectorAll('.resource-card');
+      if (items.length === 0) {
+        adminList.innerHTML = '<p style="color:#777;">No resource files uploaded yet.</p>';
+        return;
+      }
+
+      items.forEach(item => {
+        const id = item.id;
+        const title = item.querySelector('.res-title-txt') ? item.querySelector('.res-title-txt').innerText : 'Resource File';
+
+        const row = document.createElement('div');
+        row.className = 'res-item-manage';
+        row.innerHTML = `
+          <span><strong>${title}</strong></span>
+          <button class="btn btn-danger" style="margin-top:0; padding:6px 12px; font-size:0.85rem;" onclick="removeResourceFile('${id}')">Delete File</button>
+        `;
+        adminList.appendChild(row);
+      });
+    }
+
+    function removeResourceFile(resId) {
+      if (confirm('Are you sure you want to delete this downloadable file?')) {
+        const target = document.getElementById(resId);
+        if (target) {
+          target.remove();
+          renderAdminResourcesList();
+          syncToCloud();
+          alert('Resource file deleted successfully!');
+        }
+      }
+    }
+
+    function addNewTriviaCard() {
+      const title = document.getElementById('trivia-title-input').value.trim();
+      const desc = document.getElementById('trivia-desc-input').value.trim();
+      const container = document.getElementById('trivia-grid-container');
+
+      if (!title || !desc) return;
+
+      const newId = 'trivia-' + Date.now();
+      const card = document.createElement('div');
+      card.className = 'trivia-card';
+      card.id = newId;
+      card.innerHTML = `
+        <h3 class="trivia-title-txt">${title}</h3>
+        <p class="trivia-desc-txt">${desc}</p>
+      `;
+
+      container.appendChild(card);
+
+      document.getElementById('trivia-title-input').value = '';
+      document.getElementById('trivia-desc-input').value = '';
+
+      renderAdminTriviaList();
+      syncToCloud();
+      alert('Mechanical Engineering Trivia card added successfully!');
+      showSection('resources');
+    }
+
+    function renderAdminTriviaList() {
+      const container = document.getElementById('trivia-grid-container');
+      const adminList = document.getElementById('admin-trivia-list');
+      adminList.innerHTML = '';
+
+      const items = container.querySelectorAll('.trivia-card');
+      if (items.length === 0) {
+        adminList.innerHTML = '<p style="color:#777;">No Mechanical Engineering Trivia cards available.</p>';
+        return;
+      }
+
+      items.forEach(item => {
+        const id = item.id;
+        const title = item.querySelector('.trivia-title-txt') ? item.querySelector('.trivia-title-txt').innerText : (item.querySelector('h3') ? item.querySelector('h3').innerText : 'Trivia Card');
+
+        const row = document.createElement('div');
+        row.className = 'trivia-item-manage';
+        row.innerHTML = `
+          <span><strong>${title}</strong></span>
+          <button class="btn btn-danger" style="margin-top:0; padding:6px 12px; font-size:0.85rem;" onclick="removeTriviaCard('${id}')">Delete Trivia</button>
+        `;
+        adminList.appendChild(row);
+      });
+    }
+
+    function removeTriviaCard(triviaId) {
+      if (confirm('Are you sure you want to delete this Mechanical Engineering Trivia card?')) {
+        const target = document.getElementById(triviaId);
+        if (target) {
+          target.remove();
+          renderAdminTriviaList();
+          syncToCloud();
+          alert('Mechanical Engineering Trivia card deleted successfully!');
+        }
+      }
+    }
+
+    function renderAdminArticlesList() {
+      const feed = document.getElementById('articles-feed');
+      const adminList = document.getElementById('admin-articles-list');
+      adminList.innerHTML = '';
+
+      const items = feed.querySelectorAll('.article-post');
+      if (items.length === 0) {
+        adminList.innerHTML = '<p style="color:#777;">No active news articles found.</p>';
+        return;
+      }
+
+      items.forEach(item => {
+        const id = item.id;
+        const title = item.querySelector('.article-title-text') ? item.querySelector('.article-title-text').innerText : 'News Article';
+        
+        const row = document.createElement('div');
+        row.className = 'art-item-manage';
+        row.innerHTML = `
+          <span><strong>${title}</strong></span>
+          <button class="btn btn-danger" style="margin-top:0; padding:6px 12px; font-size:0.85rem;" onclick="removeArticle('${id}')">Delete Article</button>
+        `;
+        adminList.appendChild(row);
+      });
+    }
+
+    function removeArticle(articleId) {
+      if (confirm('Are you sure you want to delete this news article?')) {
+        const target = document.getElementById(articleId);
+        if (target) {
+          target.remove();
+          renderAdminArticlesList();
+          syncToCloud();
+          alert('News article deleted successfully!');
+        }
+      }
+    }
+
+    function renderAdminAnnouncementsList() {
+      const feed = document.getElementById('announcements-feed');
+      const adminList = document.getElementById('admin-announcements-list');
+      adminList.innerHTML = '';
+
+      const items = feed.querySelectorAll('.announcement-card');
+      if (items.length === 0) {
+        adminList.innerHTML = '<p style="color:#777;">No active announcements found.</p>';
+        return;
+      }
+
+      items.forEach(item => {
+        const id = item.id;
+        const title = item.querySelector('.ann-title-txt') ? item.querySelector('.ann-title-txt').innerText : 'Announcement';
+        
+        const row = document.createElement('div');
+        row.className = 'ann-item-manage';
+        row.innerHTML = `
+          <span><strong>${title}</strong></span>
+          <button class="btn btn-danger" style="margin-top:0; padding:6px 12px; font-size:0.85rem;" onclick="removeAnnouncement('${id}')">Delete Announcement</button>
+        `;
+        adminList.appendChild(row);
+      });
+    }
+
+    function publishAnnouncement() {
+      const title = document.getElementById('ann-title-input').value.trim();
+      const source = document.getElementById('ann-source-input').value.trim();
+      const body = document.getElementById('ann-body-input').value.trim();
+      const feed = document.getElementById('announcements-feed');
+
+      if (!title || !source || !body) return;
+
+      const newId = 'ann-' + Date.now();
+      const card = document.createElement('div');
+      card.className = 'announcement-card';
+      card.id = newId;
+      card.innerHTML = `
+        <h4 class="ann-title-txt">${title}</h4>
+        <p><em>Posted on ${new Date().toLocaleDateString()} by <span class="ann-source-txt">${source}</span></em></p>
+        <p class="ann-body-txt">${body}</p>
+      `;
+
+      feed.prepend(card);
+
+      document.getElementById('ann-title-input').value = '';
+      document.getElementById('ann-source-input').value = '';
+      document.getElementById('ann-body-input').value = '';
+
+      renderAdminAnnouncementsList();
+      syncToCloud();
+      alert('Announcement published successfully!');
+      showSection('announcements');
+    }
+
+    function removeAnnouncement(annId) {
+      if (confirm('Are you sure you want to delete this announcement?')) {
+        const target = document.getElementById(annId);
+        if (target) {
+          target.remove();
+          renderAdminAnnouncementsList();
+          syncToCloud();
+          alert('Announcement deleted successfully!');
+        }
+      }
+    }
+
+    function loadNarrativeDetails() {
+      document.getElementById('edit-home-welcome').value = document.getElementById('home-welcome-text').innerText;
+      document.getElementById('edit-about-title').value = document.getElementById('about-history-title').innerText;
+      document.getElementById('edit-about-body').value = document.getElementById('about-history-body').innerText;
+      document.getElementById('edit-vision-title').value = document.getElementById('vision-title').innerText;
+      document.getElementById('edit-vision-body').value = document.getElementById('vision-body').innerText;
+      document.getElementById('edit-mission-title').value = document.getElementById('mission-title').innerText;
+      document.getElementById('edit-mission-body').value = document.getElementById('mission-body').innerText;
+    }
+
+    function saveHomeWelcomeNarrative() {
+      const text = document.getElementById('edit-home-welcome').value;
+      document.getElementById('home-welcome-text').innerText = text;
+      syncToCloud();
+      alert('Homepage welcome narrative updated successfully!');
+    }
+
+    function saveAboutHistoryNarrative() {
+      const title = document.getElementById('edit-about-title').value;
+      const body = document.getElementById('edit-about-body').value;
+      document.getElementById('about-history-title').innerText = title;
+      document.getElementById('about-history-body').innerText = body;
+      syncToCloud();
+      alert('About Us history title and narrative updated successfully!');
+    }
+
+    function saveVisionStatement() {
+      const title = document.getElementById('edit-vision-title').value;
+      const body = document.getElementById('edit-vision-body').value;
+      document.getElementById('vision-title').innerText = title;
+      document.getElementById('vision-body').innerText = body;
+      syncToCloud();
+      alert('Vision statement updated successfully!');
+    }
+
+    function saveMissionStatement() {
+      const title = document.getElementById('edit-mission-title').value;
+      const body = document.getElementById('edit-mission-body').value;
+      document.getElementById('mission-title').innerText = title;
+      document.getElementById('mission-body').innerText = body;
+      syncToCloud();
+      alert('Mission statement updated successfully!');
+    }
+
+    function addNewPastPresident() {
+      const name = document.getElementById('new-pres-name').value.trim();
+      const term = document.getElementById('new-pres-term').value.trim();
+      const photoInput = document.getElementById('new-pres-photo');
+
+      if (!name || !term) {
+        alert('Please enter both the Full Name and Term/Year Served.');
+        return;
+      }
+
+      const id = 'custom-' + Date.now();
+      const container = document.getElementById('presidents-grid-container');
+      const select = document.getElementById('admin-pres-select');
+
+      const presDiv = document.createElement('div');
+      presDiv.className = 'president-item';
+
+      const defaultSrc = 'https://via.placeholder.com/90?text=Engr';
+
+      presDiv.innerHTML = `
+        <img id="pres-img-${id}" src="${defaultSrc}" class="president-avatar" alt="${name}">
+        <h4 id="pres-name-${id}">${name}</h4>
+        <small>${term}</small>
+      `;
+
+      container.prepend(presDiv);
+
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.innerText = `${name} (${term})`;
+      select.add(opt, 0);
+
+      if (photoInput.files && photoInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('pres-img-' + id).src = e.target.result;
+          syncToCloud();
+        };
+        reader.readAsDataURL(photoInput.files[0]);
+      } else {
+        syncToCloud();
+      }
+
+      document.getElementById('new-pres-name').value = '';
+      document.getElementById('new-pres-term').value = '';
+      document.getElementById('new-pres-photo').value = '';
+
+      alert(`Successfully added ${name} to the Past Presidents roster!`);
+    }
+
+    function exportHomepageDataObject() {
+      const articlesFeed = document.getElementById('articles-feed');
+      const articlesData = [];
+      articlesFeed.querySelectorAll('.article-post').forEach(art => {
+        articlesData.push({
+          id: art.id,
+          title: art.querySelector('.article-title-text') ? art.querySelector('.article-title-text').innerText : '',
+          author: art.querySelector('.article-author-text') ? art.querySelector('.article-author-text').innerText : '',
+          body: art.querySelector('.article-body-text') ? art.querySelector('.article-body-text').innerText : '',
+          imgSrc: art.querySelector('.article-img') ? art.querySelector('.article-img').src : ''
+        });
+      });
+
+      const annFeed = document.getElementById('announcements-feed');
+      const annData = [];
+      annFeed.querySelectorAll('.announcement-card').forEach(ann => {
+        annData.push({
+          id: ann.id,
+          title: ann.querySelector('.ann-title-txt') ? ann.querySelector('.ann-title-txt').innerText : '',
+          source: ann.querySelector('.ann-source-txt') ? ann.querySelector('.ann-source-txt').innerText : '',
+          body: ann.querySelector('.ann-body-txt') ? ann.querySelector('.ann-body-txt').innerText : ''
+        });
+      });
+
+      const resFeed = document.getElementById('resources-files-feed');
+      const resData = [];
+      resFeed.querySelectorAll('.resource-card').forEach(res => {
+        const btn = res.querySelector('.res-dl-btn');
+        resData.push({
+          id: res.id,
+          title: res.querySelector('.res-title-txt') ? res.querySelector('.res-title-txt').innerText : '',
+          desc: res.querySelector('.res-desc-txt') ? res.querySelector('.res-desc-txt').innerText : '',
+          fileUrl: btn ? btn.href : '',
+          fileName: btn ? btn.download : 'download'
+        });
+      });
+
+      const triviaContainer = document.getElementById('trivia-grid-container');
+      const triviaData = [];
+      triviaContainer.querySelectorAll('.trivia-card').forEach(tr => {
+        triviaData.push({
+          id: tr.id,
+          title: tr.querySelector('.trivia-title-txt') ? tr.querySelector('.trivia-title-txt').innerText : (tr.querySelector('h3') ? tr.querySelector('h3').innerText : ''),
+          desc: tr.querySelector('.trivia-desc-txt') ? tr.querySelector('.trivia-desc-txt').innerText : (tr.querySelector('p') ? tr.querySelector('p').innerText : '')
+        });
+      });
+
+      return {
+        figures: {
+          years: document.getElementById('m-years').innerText,
+          active: document.getElementById('m-active').innerText,
+          hours: document.getElementById('m-hours').innerText,
+          cpd: document.getElementById('m-cpd').innerText,
+          pme: document.getElementById('m-pme').innerText,
+          life: document.getElementById('m-life').innerText,
+          rme: document.getElementById('m-rme').innerText,
+          reg: document.getElementById('m-reg').innerText,
+          cpm: document.getElementById('m-cpm').innerText,
+          assoc: document.getElementById('m-assoc').innerText,
+          pmeprod: document.getElementById('m-pmeprod').innerText,
+          jpsme: document.getElementById('m-jpsme').innerText
+        },
+        presidentName: document.getElementById('president-name-txt').innerText,
+        homeWelcome: document.getElementById('home-welcome-text').innerText,
+        aboutHistoryTitle: document.getElementById('about-history-title').innerText,
+        aboutHistoryBody: document.getElementById('about-history-body').innerText,
+        visionTitle: document.getElementById('vision-title').innerText,
+        visionBody: document.getElementById('vision-body').innerText,
+        missionTitle: document.getElementById('mission-title').innerText,
+        missionBody: document.getElementById('mission-body').innerText,
+        gformLinks: gformLinks,
+        searchEngines: searchEngines,
+        articles: articlesData,
+        announcements: annData,
+        resources: resData,
+        trivia: triviaData
+      };
+    }
+
+    function exportHomepageData() {
+      const data = exportHomepageDataObject();
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "PSME_CLC_Homepage_Data.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function importHomepageData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          applySiteDataToFrontend(imported);
+          syncToCloud();
+          alert('Homepage data successfully restored and applied!');
+        } catch (err) {
+          alert('Error reading JSON file. Please ensure it is a valid export file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function loadProgramDetailsForEdit() {
+      const selected = document.getElementById('admin-program-select').value;
+      const titleElem = document.getElementById('title-prog-' + selected);
+      const descElem = document.getElementById('desc-prog-' + selected);
+      const cardElem = document.getElementById('program-card-' + selected);
+
+      if (titleElem && descElem) {
+        document.getElementById('edit-program-title').value = titleElem.innerText;
+        document.getElementById('edit-program-desc').value = descElem.innerText;
+        document.getElementById('edit-program-visibility').value = (cardElem.style.display === 'none') ? 'none' : 'flex';
+      }
+    }
+
+    function saveProgramChanges() {
+      const selected = document.getElementById('admin-program-select').value;
+      const newTitle = document.getElementById('edit-program-title').value;
+      const newDesc = document.getElementById('edit-program-desc').value;
+      const newVisibility = document.getElementById('edit-program-visibility').value;
+
+      document.getElementById('title-prog-' + selected).innerText = newTitle;
+      document.getElementById('desc-prog-' + selected).innerText = newDesc;
+      document.getElementById('program-card-' + selected).style.display = newVisibility;
+
+      syncToCloud();
+      alert('Program details and visibility updated successfully!');
+    }
+
+    function loadEventDetailsForEdit() {
+      const selected = document.getElementById('admin-event-select').value;
+      const titleElem = document.getElementById('title-' + selected);
+      const descElem = document.getElementById('desc-' + selected);
+      const cardElem = document.getElementById('event-card-' + selected);
+
+      if (titleElem && descElem) {
+        document.getElementById('edit-event-title').value = titleElem.innerText;
+        document.getElementById('edit-event-desc').value = descElem.innerText;
+        document.getElementById('edit-event-visibility').value = (cardElem.style.display === 'none') ? 'none' : 'flex';
+      }
+    }
+
+    function saveEventChanges() {
+      const selected = document.getElementById('admin-event-select').value;
+      const newTitle = document.getElementById('edit-event-title').value;
+      const newDesc = document.getElementById('edit-event-desc').value;
+      const newVisibility = document.getElementById('edit-event-visibility').value;
+      const photoInput = document.getElementById('edit-event-photo');
+
+      document.getElementById('title-' + selected).innerText = newTitle;
+      document.getElementById('desc-' + selected).innerText = newDesc;
+      document.getElementById('event-card-' + selected).style.display = newVisibility;
+
+      if (photoInput.files && photoInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('img-' + selected).src = e.target.result;
+          syncToCloud();
+          alert('Event details, photo, and visibility updated successfully!');
+        };
+        reader.readAsDataURL(photoInput.files[0]);
+      } else {
+        syncToCloud();
+        alert('Event details and visibility updated successfully!');
+      }
+    }
+
+    function openGForm(key) {
+      const item = gformLinks[key];
+      if (item && item.url) {
+        window.open(item.url, '_blank');
+      } else {
+        alert('Form link not yet configured in the Admin Portal.');
+      }
+    }
+
+    function loadGFormDetails() {
+      const selected = document.getElementById('admin-gform-select').value;
+      const item = gformLinks[selected];
+      if (item) {
+        document.getElementById('gform-text-input').value = item.text || '';
+        document.getElementById('gform-url-input').value = item.url || '';
+      }
+    }
+
+    function saveGFormLink() {
+      const selected = document.getElementById('admin-gform-select').value;
+      const newText = document.getElementById('gform-text-input').value;
+      const newUrl = document.getElementById('gform-url-input').value;
+
+      gformLinks[selected] = { text: newText, url: newUrl };
+
+      const linkElem = document.getElementById('gform-link-' + selected);
+      if (linkElem) {
+        linkElem.innerText = newText;
+      }
+
+      syncToCloud();
+      alert('Google Form box text and hidden URL updated successfully!');
+    }
+
+    function openSearchEngine(key) {
+      const config = searchEngines[key];
+      if (config.locked) {
+        alert('🔒 Access Locked: This search engine link has been locked by the site administrator.');
+      } else {
+        window.open(config.url, '_blank');
+      }
+    }
+
+    function loadSearchEngineDetails() {
+      const selected = document.getElementById('admin-se-select').value;
+      const config = searchEngines[selected];
+      document.getElementById('se-text-input').value = config.label || '';
+      document.getElementById('se-url-input').value = config.url || '';
+      document.getElementById('se-lock-status').value = config.locked ? 'locked' : 'unlocked';
+    }
+
+    function saveSearchEngineLink() {
+      const selected = document.getElementById('admin-se-select').value;
+      const newLabel = document.getElementById('se-text-input').value;
+      const newUrl = document.getElementById('se-url-input').value;
+      const isLocked = document.getElementById('se-lock-status').value === 'locked';
+
+      searchEngines[selected] = { label: newLabel, url: newUrl, locked: isLocked };
+
+      const btnElem = document.getElementById('se-btn-txt-' + selected);
+      if (btnElem) {
+        btnElem.innerText = newLabel;
+        if (isLocked) {
+          btnElem.classList.add('locked');
+        } else {
+          btnElem.classList.remove('locked');
+        }
+      }
+
+      syncToCloud();
+      alert('Search engine button text and hidden URL configuration updated!');
+    }
+
+    function uploadHeroBgImage() {
+      const fileInput = document.getElementById('upload-hero-bg');
+      const opacityVal = document.getElementById('hero-opacity-range').value;
+
+      document.documentElement.style.setProperty('--hero-bg-opacity', opacityVal);
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const bgUrl = `url('${e.target.result}')`;
+          document.documentElement.style.setProperty('--hero-bg-image', bgUrl);
+          syncToCloud();
+          alert('Homepage Hero background photo and transparency settings applied live!');
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        syncToCloud();
+        alert('Hero background opacity updated to ' + Math.round(opacityVal * 100) + '%!');
+      }
+    }
+
+    function updateHeroOpacityLabel(val) {
+      document.getElementById('opacity-val-txt').innerText = Math.round(val * 100) + '%';
+    }
+
+    function saveArticle() {
+      const articleId = document.getElementById('edit-article-id').value;
+      const title = document.getElementById('article-title').value;
+      const author = document.getElementById('article-author').value;
+      const body = document.getElementById('article-body').value;
+      const photoInput = document.getElementById('article-photo');
+      const feed = document.getElementById('articles-feed');
+
+      const processPublish = (imgSrc = '') => {
+        if (articleId) {
+          const targetArticle = document.getElementById(articleId);
+          if (targetArticle) {
+            targetArticle.querySelector('.article-title-text').innerText = title;
+            targetArticle.querySelector('.article-author-text').innerText = author;
+            targetArticle.querySelector('.article-body-text').innerText = body;
+            if (imgSrc) {
+              let img = targetArticle.querySelector('.article-img');
+              if (!img) {
+                img = document.createElement('img');
+                img.className = 'article-img';
+                targetArticle.prepend(img);
+              }
+              img.src = imgSrc;
+            }
+            alert('Article details updated successfully!');
+          }
+        } else {
+          const newId = 'article-' + Date.now();
+          const articleElem = document.createElement('div');
+          articleElem.className = 'article-post';
+          articleElem.id = newId;
+
+          let imgTag = imgSrc ? `<img src="${imgSrc}" class="article-img">` : '';
+
+          articleElem.innerHTML = `
+            ${imgTag}
+            <h4 class="article-title-text">${title}</h4>
+            <p><em>Published on ${new Date().toLocaleDateString()} by <span class="article-author-text">${author}</span></em></p>
+            <p class="article-body-text">${body}</p>
+          `;
+
+          feed.prepend(articleElem);
+          alert('Narrative article published successfully!');
+        }
+
+        resetArticleForm();
+        renderAdminArticlesList();
+        syncToCloud();
+        showSection('home');
+      };
+
+      if (photoInput.files && photoInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          processPublish(e.target.result);
+        };
+        reader.readAsDataURL(photoInput.files[0]);
+      } else {
+        processPublish();
+      }
+    }
+
+    function resetArticleForm() {
+      document.getElementById('edit-article-id').value = '';
+      document.getElementById('article-title').value = '';
+      document.getElementById('article-author').value = '';
+      document.getElementById('article-body').value = '';
+      document.getElementById('article-photo').value = '';
+      document.getElementById('pub-form-title').innerText = 'Publish News Article';
+      document.getElementById('btn-save-article').innerText = 'Publish Article to Homepage';
+      document.getElementById('btn-cancel-edit').style.display = 'none';
+    }
+
+    function uploadPresidentPhoto() {
+      const selected = document.getElementById('admin-pres-select').value;
+      const fileInput = document.getElementById('upload-pres-file');
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('pres-img-' + selected).src = e.target.result;
+          syncToCloud();
+          alert('Past President photo updated successfully!');
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      }
+    }
+
+    function uploadLogoImage() {
+      const fileInput = document.getElementById('upload-logo-file');
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('site-logo-img').src = e.target.result;
+          syncToCloud();
+          alert('Header Logo updated successfully!');
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      }
+    }
+
+    function uploadPresidentProfile() {
+      const nameInput = document.getElementById('edit-president-name').value;
+      const fileInput = document.getElementById('upload-president-photo');
+
+      document.getElementById('president-name-txt').innerText = nameInput;
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('president-photo-img').src = e.target.result;
+          syncToCloud();
+          alert('President Profile Photo & Name updated successfully!');
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        syncToCloud();
+        alert('President Name updated successfully!');
+      }
+    }
+
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-links a').forEach(nav => nav.classList.remove('nav-active'));
+
+      document.getElementById(sectionId).classList.add('active');
+
+      const activeNav = document.getElementById('nav-' + sectionId);
+      if (activeNav) {
+        activeNav.classList.add('nav-active');
+      }
+    }
+
+    function authenticateAdmin() {
+      const emailInput = document.getElementById('admin-email').value;
+      const passInput = document.getElementById('admin-pass').value;
+      const errorDiv = document.getElementById('login-error');
+
+      const cleanedEmail = emailInput.trim().toLowerCase();
+      const cleanedPass = passInput.trim();
+
+      const validEmail = 'psmeclc1995@gmail.com';
+      const validPass = 'PSMEclc@1995';
+
+      if (cleanedEmail === validEmail && cleanedPass === validPass) {
+        errorDiv.style.display = 'none';
+        document.getElementById('admin-login-box').style.display = 'none';
+        document.getElementById('admin-panel').style.display = 'block';
+        isLoggedIn = true;
+        loadProgramDetailsForEdit();
+        loadEventDetailsForEdit();
+        loadGFormDetails();
+        loadSearchEngineDetails();
+        loadNarrativeDetails();
+        renderAdminArticlesList();
+        renderAdminAnnouncementsList();
+        renderAdminResourcesList();
+        renderAdminTriviaList();
+        resetInactivityTimer();
+      } else {
+        errorDiv.style.display = 'block';
+      }
+    }
+
+    function logoutAdmin() {
+      isLoggedIn = false;
+      clearTimeout(inactivityTimer);
+      document.getElementById('admin-panel').style.display = 'none';
+      document.getElementById('admin-login-box').style.display = 'block';
+      document.getElementById('admin-email').value = '';
+      document.getElementById('admin-pass').value = '';
+      showSection('home');
+      alert('You have been logged out of the Admin Portal.');
+    }
+
+    function resetInactivityTimer() {
+      if (!isLoggedIn) return;
+      clearTimeout(inactivityTimer);
+      inactivityTimer = setTimeout(() => {
+        alert('Session expired due to 5 minutes of inactivity.');
+        logoutAdmin();
+      }, 300000);
+    }
+
+    function saveAdminChanges() {
+      document.getElementById('m-years').innerText = document.getElementById('inp-years').value;
+      document.getElementById('m-active').innerText = document.getElementById('inp-active').value;
+      document.getElementById('m-hours').innerText = document.getElementById('inp-hours').value;
+      document.getElementById('m-cpd').innerText = document.getElementById('inp-cpd').value;
+      document.getElementById('m-pme').innerText = document.getElementById('inp-pme').value;
+      document.getElementById('m-life').innerText = document.getElementById('inp-life').value;
+      document.getElementById('m-rme').innerText = document.getElementById('inp-rme').value;
+      document.getElementById('m-reg').innerText = document.getElementById('inp-reg').value;
+      document.getElementById('m-cpm').innerText = document.getElementById('inp-cpm').value;
+      document.getElementById('m-assoc').innerText = document.getElementById('inp-assoc').value;
+      document.getElementById('m-pmeprod').innerText = document.getElementById('inp-pmeprod').value;
+      document.getElementById('m-jpsme').innerText = document.getElementById('inp-jpsme').value;
+
+      syncToCloud();
+      alert('Dashboard figures successfully updated!');
+    }
+  </script>
+</body>
+</html>
